@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Class | Minneapolis Gymnastics</title>
+  <style>
+    @font-face {
+      font-family: 'Codec Cold';
+      src: url('fonts/Codec-Cold-Light.ttf') format('truetype');
+      font-weight: 300;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Codec Cold';
+      src: url('fonts/Codec-Cold-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Codec Cold';
+      src: url('fonts/Codec-Cold-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Codec Cold';
+      src: url('fonts/Codec-Cold-Extrabold.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Codec Cold';
+      src: url('fonts/Codec-Cold-Heavy.ttf') format('truetype');
+      font-weight: 900;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Codec Cold', sans-serif;
+      background: #f5f0ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .widget-container {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 600px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(80, 40, 180, 0.12);
+    }
+
+    /* Header */
+    .widget-header {
+      background: linear-gradient(135deg, #4A12BD, #5E17EB);
+      padding: 32px 28px 28px;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .widget-header h2 {
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .widget-header p {
+      font-size: 15px;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    /* Progress Bar */
+    .progress-bar-container {
+      padding: 0 28px;
+      margin-top: 20px;
+    }
+
+    .progress-bar-bg {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      background: #38B6FF;
+      height: 100%;
+      border-radius: 20px;
+      transition: width 0.5s ease;
+      width: 0%;
+    }
+
+    .progress-text {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    /* Body */
+    .widget-body {
+      padding: 28px;
+    }
+
+    /* Question Screens */
+    .question-screen {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .question-screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-label {
+      font-size: 18px;
+      font-weight: 800;
+      color: #2D1654;
+      margin-bottom: 6px;
+    }
+
+    .question-subtitle {
+      font-size: 14px;
+      color: #7a6b8a;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    /* Option Buttons */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: #F8F5FF;
+      border: 2px solid #E8E0F5;
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Codec Cold', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #3D2A5C;
+    }
+
+    .option-btn:hover {
+      border-color: #5E17EB;
+      background: #F0EAFF;
+      transform: translateX(4px);
+    }
+
+    .option-btn .option-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #2D1654;
+    }
+
+    .option-btn .option-desc {
+      font-size: 13px;
+      color: #8a7b9a;
+      font-weight: 400;
+      margin-top: 3px;
+    }
+
+    /* Result Screen */
+    .result-screen {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .result-screen.active {
+      display: block;
+    }
+
+    .result-card {
+      background: #5E17EB;
+      border-radius: 18px;
+      padding: 28px 24px;
+      color: white;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Class-level result card colors */
+    .result-card.color-parent-tot {
+      background: #00ED3B;
+      color: white;
+    }
+
+    .result-card.color-beg-preschool {
+      background: #6118F4;
+    }
+
+    .result-card.color-youth-foundations {
+      background: #c61a84;
+    }
+
+    .result-card.color-beg-youth {
+      background: #ff852d;
+    }
+
+    .result-card.color-contact {
+      background: #5E17EB;
+    }
+
+    .result-card .result-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      opacity: 0.8;
+      margin-bottom: 8px;
+    }
+
+    .result-card .result-class-name {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      margin: 4px 0;
+    }
+
+    .result-card .result-details {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* Class Progression Timeline */
+    .timeline-container {
+      background: #E8F4FF;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(56, 182, 255, 0.15);
+    }
+
+    .timeline-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: #5E17EB;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .timeline {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      width: 100%;
+      position: relative;
+    }
+
+    .timeline-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Proportional widths based on number of dots: 3, 4, 2 */
+    .timeline-group.group-preschool { flex: 3; }
+    .timeline-group.group-youth { flex: 4; }
+    .timeline-group.group-team { flex: 2; }
+
+    .timeline-group-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: #8a7b9a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .timeline-track {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      justify-content: space-around;
+      height: 28px;
+      padding: 0 4px;
+    }
+
+    /* Connecting line behind the dots */
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 8px;
+      right: 8px;
+      height: 3px;
+      background: rgba(45, 22, 84, 0.15);
+      border-radius: 2px;
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+
+    .timeline-dot-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      cursor: pointer;
+    }
+
+    .timeline-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #D4C8E8;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+      border: 2px solid white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /* Hover: grow the dot */
+    .timeline-dot-wrapper:hover .timeline-dot {
+      width: 18px;
+      height: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .timeline-dot-wrapper:hover .timeline-dot.active {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Tooltip */
+    .timeline-dot-wrapper .dot-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2D1654;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 10;
+    }
+
+    /* Tooltip arrow */
+    .timeline-dot-wrapper .dot-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: #2D1654;
+    }
+
+    .timeline-dot-wrapper:hover .dot-tooltip {
+      opacity: 1;
+    }
+
+    /* Active dot — larger, highlighted with border + pulse, centered on line */
+    .timeline-dot.active {
+      width: 20px;
+      height: 20px;
+      border: 3px solid #2D1654;
+      box-shadow: 0 0 0 4px rgba(94, 23, 235, 0.25);
+      animation: pinPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pinPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(94, 23, 235, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(94, 23, 235, 0.1); }
+    }
+
+    .timeline-dot.color-parent-tot { background: #00ED3B; }
+    .timeline-dot.color-beg-preschool { background: #6118F4; }
+    .timeline-dot.color-adv-preschool { background: #ffde59; }
+    .timeline-dot.color-youth-foundations { background: #c61a84; }
+    .timeline-dot.color-beg-youth { background: #ff852d; }
+    .timeline-dot.color-int-youth { background: #38b6ff; }
+    .timeline-dot.color-adv-youth { background: #ff3939; }
+    .timeline-dot.color-dev-team { background: #38b6ff; }
+    .timeline-dot.color-mastery { background: #8ae6a0; }
+
+    @media (max-width: 480px) {
+      .timeline-group-label { font-size: 8px; }
+      .timeline-dot { width: 10px; height: 10px; }
+      .timeline-dot.active { width: 16px; height: 16px; }
+    }
+
+    .result-description {
+      font-size: 14px;
+      color: #4a3d5c;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .result-skills {
+      background: #F8F5FF;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .result-skills h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #5E17EB;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .result-skills ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .result-skills ul li {
+      font-size: 13px;
+      color: #4a3d5c;
+      padding: 4px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .result-skills ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #5E17EB;
+      font-weight: 800;
+    }
+
+    .next-level-note {
+      background: #FFFBE6;
+      border: 1px solid #F0E6A0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #6B5E00;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .next-level-note strong {
+      color: #4A3F00;
+    }
+
+    /* Buttons */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: #5E17EB;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-family: 'Codec Cold', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
+    .cta-btn:hover {
+      background: #4A12BD;
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      display: block;
+      width: 100%;
+      background: transparent;
+      color: #5E17EB;
+      border: 2px solid #E8E0F5;
+      border-radius: 14px;
+      padding: 14px;
+      font-family: 'Codec Cold', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .secondary-btn:hover {
+      border-color: #5E17EB;
+      background: #F8F5FF;
+    }
+
+    /* Welcome Screen */
+    .welcome-screen {
+      text-align: center;
+      padding: 10px 0 6px;
+    }
+
+    .welcome-screen .welcome-text {
+      font-size: 15px;
+      color: #4a3d5c;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .welcome-screen .start-btn {
+      display: inline-block;
+      background: #5E17EB;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 18px 36px;
+      font-family: 'Codec Cold', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .welcome-screen .start-btn:hover {
+      background: #4A12BD;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(94, 23, 235, 0.35);
+    }
+
+    /* Back button */
+    .back-btn {
+      background: none;
+      border: none;
+      color: #5E17EB;
+      font-family: 'Codec Cold', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px 0;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .back-btn:hover {
+      color: #4A12BD;
+    }
+
+    /* Open Gym callout */
+    .open-gym-note {
+      background: #E8F8FF;
+      border: 1px solid #B0DFFF;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #1a5276;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .widget-header h2 { font-size: 22px; }
+      .widget-header { padding: 24px 20px 22px; }
+      .widget-body { padding: 20px; }
+      .result-card .result-class-name { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="widget-container">
+  <div class="widget-header">
+    <h2 id="headerTitle">Wondering what class is right for your student?</h2>
+    <p id="headerSubtitle"></p>
+    <div class="progress-bar-container" id="progressContainer" style="display: none;">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <div class="progress-text" id="progressText"></div>
+    </div>
+  </div>
+
+  <div class="widget-body">
+    <!-- Welcome / Landing Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-text">Answer a few quick questions about your student's age, experience, and goals — and we'll tell you exactly which class to sign up for.</div>
+      <button class="start-btn" onclick="startQuiz()">Find the Perfect Class</button>
+    </div>
+
+    <button class="back-btn" id="backBtn" onclick="goBack()">&#8249; Back</button>
+
+    <!-- Question 1: Student Age -->
+    <div class="question-screen" id="q1">
+      <div class="question-label">How old is your student?</div>
+      <div class="question-subtitle">Select the age range that fits your child.</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('age', 'walking-2')">
+          <div class="option-title">Walking – 2 years old</div>
+          <div class="option-desc">Toddlers who are on their feet and ready to explore</div>
+        </button>
+        <button class="option-btn" onclick="answer('age', '2-3')">
+          <div class="option-title">2 – 3 years old</div>
+          <div class="option-desc">Active toddlers ready for more movement</div>
+        </button>
+        <button class="option-btn" onclick="answer('age', '3-5')">
+          <div class="option-title">3 – 5 years old</div>
+          <div class="option-desc">Preschool-aged kids</div>
+        </button>
+        <button class="option-btn" onclick="answer('age', '6+')">
+          <div class="option-title">6 years old and up</div>
+          <div class="option-desc">School-aged kids and teens</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Question 2: Experience (for 3-5 year olds) -->
+    <div class="question-screen" id="q2-preschool">
+      <div class="question-label">Has your student taken gymnastics classes before?</div>
+      <div class="question-subtitle">This helps us pick the right starting point.</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('experience', 'none-preschool')">
+          <div class="option-title">No, this would be their first class</div>
+          <div class="option-desc">Brand new to gymnastics</div>
+        </button>
+        <button class="option-btn" onclick="answer('experience', 'some-preschool')">
+          <div class="option-title">Yes, they've done a parent-tot or similar class</div>
+          <div class="option-desc">Some exposure but still a beginner</div>
+        </button>
+        <button class="option-btn" onclick="answer('experience', 'experienced-preschool')">
+          <div class="option-title">Yes, they've been in gymnastics for a while</div>
+          <div class="option-desc">They can do basic skills like rolls and balance</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Question 2: Experience (for 6+ year olds) -->
+    <div class="question-screen" id="q2-youth">
+      <div class="question-label">What's your student's gymnastics experience?</div>
+      <div class="question-subtitle">Select the option that best describes where they are right now.</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('experience', 'none-youth')">
+          <div class="option-title">Brand new to gymnastics</div>
+          <div class="option-desc">No prior classes or training</div>
+        </button>
+        <button class="option-btn" onclick="answer('experience', 'some-youth')">
+          <div class="option-title">Some experience</div>
+          <div class="option-desc">They've taken a few classes or did gymnastics when they were younger</div>
+        </button>
+        <button class="option-btn" onclick="answer('experience', 'experienced-youth')">
+          <div class="option-title">Experienced</div>
+          <div class="option-desc">They can do cartwheels, handstands, and rolls confidently</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Question 3: Goals (for 6+ year olds) -->
+    <div class="question-screen" id="q3-youth">
+      <div class="question-label">What are your family's goals?</div>
+      <div class="question-subtitle">What's most important to you right now?</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('goal', 'try-it')">
+          <div class="option-title">Just try it out</div>
+          <div class="option-desc">We want a fun, low-commitment way to see if they like gymnastics</div>
+        </button>
+        <button class="option-btn" onclick="answer('goal', 'build-skills')">
+          <div class="option-title">Build skills and confidence</div>
+          <div class="option-desc">We want them to learn gymnastics and grow over time</div>
+        </button>
+        <button class="option-btn" onclick="answer('goal', 'compete')">
+          <div class="option-title">Work toward competing</div>
+          <div class="option-desc">They're interested in being on a team someday</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Question 3: Time preference (for new youth) -->
+    <div class="question-screen" id="q3-time">
+      <div class="question-label">How much class time works for your family?</div>
+      <div class="question-subtitle">Both are great options — it comes down to what fits your schedule and budget.</div>
+      <div class="options">
+        <button class="option-btn" onclick="answer('time', '30min')">
+          <div class="option-title">30 minutes per week – $59/month</div>
+          <div class="option-desc">A quick, high-energy intro to gymnastics</div>
+        </button>
+        <button class="option-btn" onclick="answer('time', '60min')">
+          <div class="option-title">60 minutes per week – $106/month</div>
+          <div class="option-desc">More time for practice, repetition, and skill building</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+
+    <!-- Parent Tot Walking-2 -->
+    <div class="result-screen" id="result-parent-tot-baby">
+      <div class="result-card color-parent-tot">
+        <div class="result-label">We recommend</div>
+        <div class="result-class-name">Parent Tot</div>
+        <div class="result-details">Walking – 24 Months | 30 min/week | $59/month+tax</div>
+      </div>
+      <div class="result-description">
+        Your little one will experience an introduction to gymnastics alongside you! In this class, a caregiver participates alongside their child as they discover how their developing body can do amazing things — climbing, jumping, crawling through obstacles, and building coordination. It's a wonderful bonding experience!
+      </div>
+      <div class="result-skills">
+        <h4>What they'll learn in this class level</h4>
+        <ul>
+          <li>Jumping and hopping fundamentals</li>
+          <li>Introduction to supporting their own body weight</li>
+          <li>Hand-eye coordination development</li>
+          <li>Navigating obstacles and equipment</li>
+        </ul>
+      </div>
+      <div class="next-level-note">
+        <strong>What's next?</strong> As your child grows, they'll move into our Beginning Preschool program — their first class on their own!
+      </div>
+      <div class="timeline-container">
+  <div class="timeline-label">The Minneapolis Gymnastics Journey</div>
+  <div class="timeline">
+    <div class="timeline-group group-preschool">
+      <div class="timeline-group-label">Preschool</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+          <span class="dot-tooltip">Parent Tot</span>
+          <div class="timeline-dot color-parent-tot active"></div>
+
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Beginning Preschool</span>
+  <div class="timeline-dot color-beg-preschool"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Preschool</span>
+  <div class="timeline-dot color-adv-preschool"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-youth">
+      <div class="timeline-group-label">Youth</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Youth Foundations</span>
+  <div class="timeline-dot color-youth-foundations"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Beginning Youth</span>
+  <div class="timeline-dot color-beg-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Intermediate Youth</span>
+  <div class="timeline-dot color-int-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Youth</span>
+  <div class="timeline-dot color-adv-youth"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-team">
+      <div class="timeline-group-label">Team</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Developmental Team</span>
+  <div class="timeline-dot color-dev-team"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Mastery Team</span>
+  <div class="timeline-dot color-mastery"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <a class="cta-btn" href="https://www.mplsgymnastics.com/classes" target="_blank">Register Now</a>
+      <button class="secondary-btn" onclick="startOver()">Start Over</button>
+    </div>
+
+    <!-- Parent Tot 2-3 -->
+    <div class="result-screen" id="result-parent-tot-2">
+      <div class="result-card color-parent-tot">
+        <div class="result-label">We recommend</div>
+        <div class="result-class-name">Parent Tot</div>
+        <div class="result-details">2 – 3 Year Olds | 30 min/week | $59/month+tax</div>
+      </div>
+      <div class="result-description">
+        This class is perfect for your active toddler! A caregiver joins the class to help your child explore gymnastics fundamentals — climbing, jumping, crawling through obstacles, and building coordination. It's a wonderful way to introduce movement and build confidence together!
+      </div>
+      <div class="result-skills">
+        <h4>What they'll learn in this class level</h4>
+        <ul>
+          <li>Jumping and hopping fundamentals</li>
+          <li>Introduction to supporting their own body weight</li>
+          <li>Hand-eye coordination development</li>
+          <li>Listening and following along with class structure</li>
+        </ul>
+      </div>
+<div class="next-level-note">
+        <strong>What's next?</strong> When they turn 3, they'll be ready for Beginning Preschool — their first class on their own!
+      </div>
+      <div class="timeline-container">
+  <div class="timeline-label">The Minneapolis Gymnastics Journey</div>
+  <div class="timeline">
+    <div class="timeline-group group-preschool">
+      <div class="timeline-group-label">Preschool</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+          <span class="dot-tooltip">Parent Tot</span>
+          <div class="timeline-dot color-parent-tot active"></div>
+
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Beginning Preschool</span>
+  <div class="timeline-dot color-beg-preschool"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Preschool</span>
+  <div class="timeline-dot color-adv-preschool"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-youth">
+      <div class="timeline-group-label">Youth</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Youth Foundations</span>
+  <div class="timeline-dot color-youth-foundations"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Beginning Youth</span>
+  <div class="timeline-dot color-beg-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Intermediate Youth</span>
+  <div class="timeline-dot color-int-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Youth</span>
+  <div class="timeline-dot color-adv-youth"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-team">
+      <div class="timeline-group-label">Team</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Developmental Team</span>
+  <div class="timeline-dot color-dev-team"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Mastery Team</span>
+  <div class="timeline-dot color-mastery"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <a class="cta-btn" href="https://www.mplsgymnastics.com/classes" target="_blank">Register Now</a>
+      <button class="secondary-btn" onclick="startOver()">Start Over</button>
+    </div>
+
+    <!-- Beginning Preschool -->
+    <div class="result-screen" id="result-beg-preschool">
+      <div class="result-card color-beg-preschool">
+        <div class="result-label">We recommend</div>
+        <div class="result-class-name">Beginning Preschool</div>
+        <div class="result-details">Ages 3–5 | 30 min/week | $59/month+tax</div>
+      </div>
+      <div class="result-description">
+        This is the perfect starting point for your preschooler! In this fun, high-energy class, your child will be introduced to gymnastics in an age-appropriate environment — learning balance, rolls, handstands, and swinging, all while building confidence and making friends.
+      </div>
+      <div class="result-skills">
+        <h4>What they'll learn in this class level</h4>
+        <ul>
+          <li>Forward and backward rolls</li>
+          <li>Beginning handstands and cartwheels</li>
+          <li>Beam balancing and walking</li>
+          <li>Swinging and body support on bars</li>
+          <li>Turn-taking, following directions, and cooperation</li>
+        </ul>
+      </div>
+<div class="next-level-note">
+        <strong>What's next?</strong> As your student progresses, coaches may recommend them for our Advanced Preschool class — a 60-minute class with expanded skill work!
+      </div>
+      <div class="timeline-container">
+  <div class="timeline-label">The Minneapolis Gymnastics Journey</div>
+  <div class="timeline">
+    <div class="timeline-group group-preschool">
+      <div class="timeline-group-label">Preschool</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Parent Tot</span>
+  <div class="timeline-dot color-parent-tot"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+          <span class="dot-tooltip">Beginning Preschool</span>
+          <div class="timeline-dot color-beg-preschool active"></div>
+
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Preschool</span>
+  <div class="timeline-dot color-adv-preschool"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-youth">
+      <div class="timeline-group-label">Youth</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Youth Foundations</span>
+  <div class="timeline-dot color-youth-foundations"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Beginning Youth</span>
+  <div class="timeline-dot color-beg-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Intermediate Youth</span>
+  <div class="timeline-dot color-int-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Youth</span>
+  <div class="timeline-dot color-adv-youth"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-team">
+      <div class="timeline-group-label">Team</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Developmental Team</span>
+  <div class="timeline-dot color-dev-team"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Mastery Team</span>
+  <div class="timeline-dot color-mastery"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <a class="cta-btn" href="https://www.mplsgymnastics.com/classes" target="_blank">Register Now</a>
+      <button class="secondary-btn" onclick="startOver()">Start Over</button>
+    </div>
+
+    <!-- Youth Foundations (30 min) -->
+    <div class="result-screen" id="result-youth-foundations">
+      <div class="result-card color-youth-foundations">
+        <div class="result-label">We recommend</div>
+        <div class="result-class-name">Youth Foundations</div>
+        <div class="result-details">Ages 6+ | 30 min/week | $59/month+tax</div>
+      </div>
+      <div class="result-description">
+        Youth Foundations is a fast-paced, high-energy introduction to gymnastics! In 30 minutes each week, your student will rotate through Balance Beam, Bars, and Floor — learning core skills while building confidence, friendships, and great habits.
+      </div>
+      <div class="result-skills">
+        <h4>What they'll learn in this class level</h4>
+        <ul>
+          <li>Forward and backward rolls on floor</li>
+          <li>Beginning handstands and cartwheels</li>
+          <li>Beam balancing and walking</li>
+          <li>Swinging and body support on bars</li>
+        </ul>
+      </div>
+      <div class="next-level-note">
+        <strong>What's next?</strong> As your student grows, coaches may recommend them for Intermediate Youth and eventually our Team program — where they can learn routines and even compete!
+      </div>
+      <div class="timeline-container">
+  <div class="timeline-label">The Minneapolis Gymnastics Journey</div>
+  <div class="timeline">
+    <div class="timeline-group group-preschool">
+      <div class="timeline-group-label">Preschool</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Parent Tot</span>
+  <div class="timeline-dot color-parent-tot"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Beginning Preschool</span>
+  <div class="timeline-dot color-beg-preschool"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Preschool</span>
+  <div class="timeline-dot color-adv-preschool"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-youth">
+      <div class="timeline-group-label">Youth</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+          <span class="dot-tooltip">Youth Foundations</span>
+          <div class="timeline-dot color-youth-foundations active"></div>
+
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Beginning Youth</span>
+  <div class="timeline-dot color-beg-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Intermediate Youth</span>
+  <div class="timeline-dot color-int-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Youth</span>
+  <div class="timeline-dot color-adv-youth"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-team">
+      <div class="timeline-group-label">Team</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Developmental Team</span>
+  <div class="timeline-dot color-dev-team"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Mastery Team</span>
+  <div class="timeline-dot color-mastery"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <a class="cta-btn" href="https://www.mplsgymnastics.com/classes" target="_blank">Register Now</a>
+      <button class="secondary-btn" onclick="startOver()">Start Over</button>
+    </div>
+
+    <!-- Beginning Youth (60 min) -->
+    <div class="result-screen" id="result-beg-youth">
+      <div class="result-card color-beg-youth">
+        <div class="result-label">We recommend</div>
+        <div class="result-class-name">Beginning Youth</div>
+        <div class="result-details">Ages 6+ | 60 min/week | $106/month+tax</div>
+      </div>
+      <div class="result-description">
+        Beginning Youth gives your student a full 60 minutes each week to learn and practice gymnastics fundamentals. The extra time means more repetition, more confidence-building, and faster skill progression. Students rotate through Beam, Bars, Floor, and "BLAST" — a team-building segment where students work together on challenges!
+      </div>
+      <div class="result-skills">
+        <h4>What they'll learn in this class level</h4>
+        <ul>
+          <li>Forward and backward rolls on floor</li>
+          <li>Beginning handstands and cartwheels</li>
+          <li>Beam balancing and walking</li>
+          <li>Swinging and body support on bars</li>
+          <li>Teamwork through BLAST challenges</li>
+        </ul>
+      </div>
+      <div class="next-level-note">
+        <strong>What's next?</strong> As your student progresses, coaches may recommend them for Intermediate Youth and eventually our Team program — where they can learn routines and compete!
+      </div>
+      <div class="timeline-container">
+  <div class="timeline-label">The Minneapolis Gymnastics Journey</div>
+  <div class="timeline">
+    <div class="timeline-group group-preschool">
+      <div class="timeline-group-label">Preschool</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Parent Tot</span>
+  <div class="timeline-dot color-parent-tot"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Beginning Preschool</span>
+  <div class="timeline-dot color-beg-preschool"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Preschool</span>
+  <div class="timeline-dot color-adv-preschool"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-youth">
+      <div class="timeline-group-label">Youth</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Youth Foundations</span>
+  <div class="timeline-dot color-youth-foundations"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+          <span class="dot-tooltip">Beginning Youth</span>
+          <div class="timeline-dot color-beg-youth active"></div>
+
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Intermediate Youth</span>
+  <div class="timeline-dot color-int-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Youth</span>
+  <div class="timeline-dot color-adv-youth"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-team">
+      <div class="timeline-group-label">Team</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Developmental Team</span>
+  <div class="timeline-dot color-dev-team"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Mastery Team</span>
+  <div class="timeline-dot color-mastery"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <a class="cta-btn" href="https://www.mplsgymnastics.com/classes" target="_blank">Register Now</a>
+      <button class="secondary-btn" onclick="startOver()">Start Over</button>
+    </div>
+
+    <!-- Beginning Youth (experienced/competition track) -->
+    <div class="result-screen" id="result-beg-youth-compete">
+      <div class="result-card color-beg-youth">
+        <div class="result-label">We recommend starting with</div>
+        <div class="result-class-name">Beginning Youth</div>
+        <div class="result-details">Ages 6+ | 60 min/week | $106/month+tax</div>
+      </div>
+      <div class="result-description">
+        Since your student is interested in working toward competition, Beginning Youth is the best starting point! This 60-minute class gives them plenty of time to demonstrate their skills and progress quickly. Our coaches will get to know your student and, when they're ready, recommend them for advancement.
+      </div>
+      <div class="result-skills">
+        <h4>What they'll learn in this class level</h4>
+        <ul>
+          <li>Forward and backward rolls on floor</li>
+          <li>Beginning handstands and cartwheels</li>
+          <li>Beam balancing and walking</li>
+          <li>Swinging and body support on bars</li>
+          <li>Teamwork through BLAST challenges</li>
+        </ul>
+      </div>
+      <div class="next-level-note">
+        <strong>The path to competition:</strong> Beginning Youth → Intermediate Youth (coach referral) → Advanced Youth (coach referral) → Developmental Team → Mastery Team. Our coaches will guide your student through each step when they're ready!
+      </div>
+      <div class="timeline-container">
+  <div class="timeline-label">The Minneapolis Gymnastics Journey</div>
+  <div class="timeline">
+    <div class="timeline-group group-preschool">
+      <div class="timeline-group-label">Preschool</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Parent Tot</span>
+  <div class="timeline-dot color-parent-tot"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Beginning Preschool</span>
+  <div class="timeline-dot color-beg-preschool"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Preschool</span>
+  <div class="timeline-dot color-adv-preschool"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-youth">
+      <div class="timeline-group-label">Youth</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Youth Foundations</span>
+  <div class="timeline-dot color-youth-foundations"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+          <span class="dot-tooltip">Beginning Youth</span>
+          <div class="timeline-dot color-beg-youth active"></div>
+
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Intermediate Youth</span>
+  <div class="timeline-dot color-int-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Youth</span>
+  <div class="timeline-dot color-adv-youth"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-team">
+      <div class="timeline-group-label">Team</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Developmental Team</span>
+  <div class="timeline-dot color-dev-team"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Mastery Team</span>
+  <div class="timeline-dot color-mastery"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <a class="cta-btn" href="https://www.mplsgymnastics.com/classes" target="_blank">Register Now</a>
+      <button class="secondary-btn" onclick="startOver()">Start Over</button>
+    </div>
+
+    <!-- Contact Us result (for experienced students) -->
+    <div class="result-screen" id="result-contact">
+      <div class="result-card color-contact">
+        <div class="result-label">Let's find the right fit</div>
+        <div class="result-class-name">Contact Us for Placement</div>
+        <div class="result-details">We'll help place your experienced student in the right class</div>
+      </div>
+      <div class="result-description">
+        It sounds like your student has some solid gymnastics experience! Since some of our intermediate and advanced classes require a coach referral, we'd love to chat with you to find the best fit. Our team can assess your student's skill level and place them in the class where they'll thrive.
+      </div>
+      <div class="next-level-note">
+        <strong>In the meantime:</strong> New students are always welcome to start in our Beginning Youth class (60 min/week, $106/month+tax) while we find the perfect long-term placement. It's a great way to get started right away!
+      </div>
+      <div class="timeline-container">
+  <div class="timeline-label">The Minneapolis Gymnastics Journey</div>
+  <div class="timeline">
+    <div class="timeline-group group-preschool">
+      <div class="timeline-group-label">Preschool</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Parent Tot</span>
+  <div class="timeline-dot color-parent-tot"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Beginning Preschool</span>
+  <div class="timeline-dot color-beg-preschool"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Preschool</span>
+  <div class="timeline-dot color-adv-preschool"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-youth">
+      <div class="timeline-group-label">Youth</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Youth Foundations</span>
+  <div class="timeline-dot color-youth-foundations"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Beginning Youth</span>
+  <div class="timeline-dot color-beg-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Intermediate Youth</span>
+  <div class="timeline-dot color-int-youth"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Advanced Youth</span>
+  <div class="timeline-dot color-adv-youth"></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-group group-team">
+      <div class="timeline-group-label">Team</div>
+      <div class="timeline-track">
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Developmental Team</span>
+  <div class="timeline-dot color-dev-team"></div>
+        </div>
+        <div class="timeline-dot-wrapper">
+  <span class="dot-tooltip">Mastery Team</span>
+  <div class="timeline-dot color-mastery"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <a class="cta-btn" href="https://www.mplsgymnastics.com/contact" target="_blank">Contact Us</a>
+      <a class="cta-btn" href="https://www.mplsgymnastics.com/classes" target="_blank" style="background: white; color: #5E17EB; border: 2px solid #5E17EB;">Register for Beginning Youth</a>
+      <button class="secondary-btn" onclick="startOver()">Start Over</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const answers = {};
+  const history = [];
+  const totalSteps = { 'walking-2': 1, '2-3': 1, '3-5': 2, '6+': 3 };
+
+  function getCurrentStep() {
+    return history.length;
+  }
+
+  function startQuiz() {
+    document.getElementById('welcomeScreen').style.display = 'none';
+    document.getElementById('progressContainer').style.display = 'block';
+    document.getElementById('headerTitle').textContent = 'Find the Perfect Class';
+    document.getElementById('headerSubtitle').textContent = 'Answer a few quick questions and we\'ll find the right fit!';
+    showScreen('q1');
+  }
+
+  function updateProgress() {
+    const age = answers.age;
+    const max = totalSteps[age] || 3;
+    const current = getCurrentStep();
+    const pct = Math.min((current / max) * 100, 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = current > 0 ? `Step ${current} of ${max}` : '';
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.question-screen, .result-screen').forEach(el => {
+      el.classList.remove('active');
+    });
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add('active');
+      // Re-trigger animation
+      el.style.animation = 'none';
+      el.offsetHeight;
+      el.style.animation = '';
+    }
+    // Always show back button once quiz has started (so user can return to welcome from q1)
+    document.getElementById('backBtn').style.display = 'block';
+  }
+
+  function answer(key, value) {
+    history.push({ key, value, previousScreen: document.querySelector('.question-screen.active, .result-screen.active')?.id });
+    answers[key] = value;
+
+    // Route to next screen
+    if (key === 'age') {
+      if (value === 'walking-2') {
+        showResult('result-parent-tot-baby');
+      } else if (value === '2-3') {
+        showResult('result-parent-tot-2');
+      } else if (value === '3-5') {
+        showScreen('q2-preschool');
+        updateProgress();
+      } else if (value === '6+') {
+        showScreen('q2-youth');
+        updateProgress();
+      }
+    } else if (key === 'experience') {
+      if (value === 'none-preschool' || value === 'some-preschool') {
+        showResult('result-beg-preschool');
+      } else if (value === 'experienced-preschool') {
+        showResult('result-beg-preschool');
+      } else if (value === 'none-youth' || value === 'some-youth') {
+        showScreen('q3-youth');
+        updateProgress();
+      } else if (value === 'experienced-youth') {
+        showResult('result-contact');
+      }
+    } else if (key === 'goal') {
+      if (value === 'try-it') {
+        showScreen('q3-time');
+        updateProgress();
+      } else if (value === 'build-skills') {
+        showScreen('q3-time');
+        updateProgress();
+      } else if (value === 'compete') {
+        showResult('result-beg-youth-compete');
+      }
+    } else if (key === 'time') {
+      if (value === '30min') {
+        showResult('result-youth-foundations');
+      } else if (value === '60min') {
+        showResult('result-beg-youth');
+      }
+    }
+  }
+
+  function showResult(id) {
+    document.querySelectorAll('.question-screen, .result-screen').forEach(el => {
+      el.classList.remove('active');
+    });
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add('active');
+      el.style.animation = 'none';
+      el.offsetHeight;
+      el.style.animation = '';
+    }
+    // Full progress
+    document.getElementById('progressBar').style.width = '100%';
+    document.getElementById('progressText').textContent = 'Done!';
+    document.getElementById('backBtn').style.display = 'block';
+  }
+
+  function goBack() {
+    if (history.length === 0) {
+      // If on first question with no history, go back to welcome
+      startOver();
+      return;
+    }
+    const last = history.pop();
+    delete answers[last.key];
+    if (last.previousScreen === 'q1' || !last.previousScreen) {
+      showScreen('q1');
+    } else {
+      showScreen(last.previousScreen);
+    }
+    // Show back button even on q1 (to go back to welcome)
+    document.getElementById('backBtn').style.display = 'block';
+    updateProgress();
+  }
+
+  function startOver() {
+    Object.keys(answers).forEach(k => delete answers[k]);
+    history.length = 0;
+    // Hide all question/result screens
+    document.querySelectorAll('.question-screen, .result-screen').forEach(el => {
+      el.classList.remove('active');
+    });
+    // Reset to welcome screen
+    document.getElementById('welcomeScreen').style.display = 'block';
+    document.getElementById('progressContainer').style.display = 'none';
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('progressText').textContent = '';
+    document.getElementById('headerTitle').textContent = 'Wondering what class is right for your student?';
+    document.getElementById('headerSubtitle').textContent = '';
+    document.getElementById('backBtn').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
